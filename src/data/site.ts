@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import marketlensLanding from '../assets/work/marketlens-landing.png';
 import coppellHome from '../assets/work/coppell-community-hub.png';
-import dsaHome from '../assets/work/dsa-visualizer.png';
+import treewidthHome from '../assets/work/treewidth.png';
 
 export const person = {
   name: 'Bageerathan Saravanakumar',
@@ -25,7 +25,7 @@ export const nav = [
 export const results = [
   { value: '75%', text: 'of AI-drafted support replies sent without edits' },
   { value: '24h → 6h', text: 'average reply time, before vs. after', label: '24 hours to 6 hours' },
-  { value: '270', text: 'unit tests behind the DSA Visualizer' },
+  { value: '607', text: 'unit tests behind Treewidth, my DSA visualizer' },
   { value: '2nd', text: 'TSA State Webmaster (Texas)' },
 ] as const;
 
@@ -80,16 +80,16 @@ export const projects: Project[] = [
     note: 'Internal company work, so no code or screenshots here. Happy to talk about it in an interview.',
   },
   {
-    id: 'dsa-visualizer',
-    title: 'DSA Visualizer',
+    id: 'treewidth',
+    title: 'Treewidth',
     tags: ['Web'],
     big: false,
     meta: ['Personal project · Live', 'TypeScript · React · Vitest'],
-    text: 'Step through 17 sorting, tree and graph algorithms, forwards or backwards. Every frame is computed ahead of time, so you can jump to any point. 270 tests.',
+    text: 'A DSA visualizer. Step through 30 algorithms, from sorting and trees to graphs and dynamic programming, forwards or backwards. Every frame is computed ahead of time, so you can jump to any point. 607 tests.',
     visual: {
       kind: 'image',
-      src: dsaHome,
-      alt: 'DSA Visualizer home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel for an AVL tree run.',
+      src: treewidthHome,
+      alt: 'Treewidth home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel for an AVL tree run.',
     },
     href: 'https://dsa-visualizer-bagee0108.vercel.app',
     external: true,

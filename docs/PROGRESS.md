@@ -42,9 +42,28 @@ Design choices made along the way:
 
 Open questions for Bagee:
 
-- The live DSA Visualizer is branded "treewidth" and says "33 levels in
-  four tracks". The card copy says 17 algorithms, as in the brief.
-  Which is current?
 - The DSA capture shows the tree player still empty (headless Chrome
   catches it before the animation draws). A hand-taken screenshot would
   be better.
+
+## DSA Visualizer is now Treewidth (2026-12-01)
+
+The brief's facts (17 algorithms, 270 tests) predate the repo's
+current state. Bagee asked me to check and decide. Measured at
+bagee0108/DSA-Visualizer `bd48036` (2026-10-18):
+
+- **Name.** The product was renamed "Treewidth" in that commit. The
+  card title is Treewidth, and the text opens "A DSA visualizer" so the
+  familiar term still appears.
+- **30 algorithms**, counted as `register()` calls in
+  `src/algorithms/index.ts`: 7 array, 8 tree, 8 graph, 4 DP, 1 string,
+  2 backtracking. The live site's "33 levels" counts learning-path
+  levels, not algorithms.
+- **607 tests** in 63 files. `vitest run --testTimeout=60000` passes all
+  607. At vitest's default 5 s timeout, 3–4 heavy graph and Sudoku
+  tests time out under parallel load. The failing set changed between
+  runs, so this is contention, not broken logic, but the repo's own
+  `npm test` isn't reliably green on this machine. The fix belongs in
+  that repo (a longer timeout for those suites).
+- These numbers are hard-coded, so they'll go stale as Treewidth grows.
+  Recheck them before applications go out.
