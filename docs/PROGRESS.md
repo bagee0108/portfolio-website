@@ -67,3 +67,33 @@ bagee0108/DSA-Visualizer `bd48036` (2026-10-18):
   that repo (a longer timeout for those suites).
 - These numbers are hard-coded, so they'll go stale as Treewidth grows.
   Recheck them before applications go out.
+
+## Resume: web version on the site (2026-12-01)
+
+Bagee keeps two versions of the resume. Only the web version is in
+this repo, as `public/resume.pdf`. Both are made from the same source
+.docx (kept outside the repo, untouched): a copy is edited through Word
+and exported to PDF.
+
+- **Both versions.** The project is listed as "Treewidth (DSA
+  visualizer, personal project)", with 30 algorithms and 607 tests,
+  matching the site. The Coppell GitHub link pointed at the repo's old
+  name, which only worked through GitHub's rename redirect. It now
+  points at `bagee0108/Coppell-Community-Hub`.
+- **Web version.**
+  - Location is city and state only.
+  - Work authorization reads "Authorized to work in the US, no
+    sponsorship needed".
+  - SwifTrade is cut to three resume-level bullets that match the
+    site: the reply-drafting system with the 75% figure, reply time
+    from 18–24 hours to under 6, and the portal chatbot on AWS. No
+    vendor, API or model names, volumes or pipeline details.
+  - Badminton is removed, matching the site.
+  - The text was checked against the confidential details listed in
+    the brief. The PDF metadata has no author or title.
+- **Application version.** It stays out of this repo, because it
+  carries the full SwifTrade detail.
+- **Typeface.** The PDF renders in Calibri, the font the .docx names.
+  Older PDFs came from LibreOffice, which substituted Carlito.
+- One page, about 310 KB, because Word embeds more of the font than
+  LibreOffice did.

@@ -31,7 +31,15 @@ The site is fully static. In Vercel, import the repo. The framework
 preset "Astro" fills in the build command (`npm run build`) and output
 directory (`dist`). No environment variables are needed.
 
+## Resume
+
+`public/resume.pdf` is the **web version** of the resume. It differs from
+the application version on purpose: city only (no ZIP), "Authorized to
+work in the US, no sponsorship needed", and SwifTrade cut to the
+resume-level facts the site uses, because that work is confidential.
+Never replace it with the application version. Both are generated from
+the source .docx; see docs/PROGRESS.md.
+
 ## TODO
 
-- Add `public/resume.pdf`. Every "Resume" link points at it.
 - Add a clip of the Vehicle Dynamics Simulation (card shows a placeholder).
