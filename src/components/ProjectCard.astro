@@ -1,0 +1,100 @@
+---
+import { Image } from 'astro:assets';
+import type { Project } from '../data/site';
+import { spanClass, type Span } from '../lib/spans';
+
+interface Props {
+  project: Project;
+  /** Grid span for the card's starting slot (filtering may change it). */
+  span: Span;
+}
+const { project: p, span } = Astro.props;
+const headingId = `project-${p.id}`;
+---
+
+<li
+  class:list={[
+    'project group relative flex flex-col border border-rule bg-card',
+    spanClass[span],
+  ]}
+  data-project
+  data-tags={p.tags.join(',')}
+  data-big={p.big ? '1' : '0'}
+>
+  <div class="relative overflow-hidden border-b border-rule">
+    {
+      p.visual.kind === 'image' && (
+        <Image
+          src={p.visual.src}
+          alt={p.visual.alt}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 1200px) 680px, (min-width: 768px) 58vw, 100vw"
+          class="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+        />
+      )
+    }
+    {
+      p.visual.kind === 'swiftrade' && (
+        <div class="flex aspect-[16/10] flex-col justify-center gap-6 bg-tile px-6 py-8 text-tile-ink md:px-8">
+          <p class="font-mono text-xs tracking-wide opacity-80">Average reply time</p>
+          <div>
+            <p class="mb-2 font-mono text-[0.8125rem]">Before · 18–24 hrs</p>
+            <div class="h-3 w-full bg-tile-bar" />
+          </div>
+          <div>
+            <p class="mb-2 font-mono text-[0.8125rem]">After · under 6 hrs</p>
+            <div class="h-3 w-[27%] bg-accent" />
+          </div>
+        </div>
+      )
+    }
+    {
+      p.visual.kind === 'placeholder' && (
+        <div class="flex aspect-[16/10] p-4">
+          <div class="flex flex-1 items-center justify-center border border-dashed border-rule">
+            <p class="label">{p.visual.text}</p>
+          </div>
+        </div>
+      )
+    }
+  </div>
+
+  <div class="flex flex-1 flex-col gap-4 p-5 md:p-7">
+    <div class="flex flex-col gap-1">
+      <p class="label">{p.meta[0]}</p>
+      <p class="label">{p.meta[1]}</p>
+    </div>
+    <h3 id={headingId} class="text-[clamp(1.875rem,3.2vw,2.5rem)]">
+      {
+        p.href ? (
+          <a
+            href={p.href}
+            class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+            {...(p.external ? { target: '_blank', rel: 'noopener' } : {})}
+          >
+            {p.title}
+          </a>
+        ) : (
+          p.title
+        )
+      }
+    </h3>
+    <p class="max-w-[38rem]">{p.text}</p>
+    {
+      p.cta && (
+        <p class="label mt-auto pt-2 !text-ink" aria-hidden="true">
+          <span class="grow-line">{p.cta}</span> {p.external ? '↗' : '→'}
+        </p>
+      )
+    }
+    {p.note && <p class="label mt-auto border-t border-rule pt-4">{p.note}</p>}
+  </div>
+</li>
+
+<style>
+  /* Whole card is the link target; show focus on the card, not the heading. */
+  .project:has(a:focus-visible) {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+</style>

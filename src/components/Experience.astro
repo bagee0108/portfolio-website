@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+import { experience } from '../data/site';
+---
+
+<section aria-labelledby="experience-title" id="experience" class="wrap py-20 md:py-28">
+  <SectionHead num="02" title="Experience" id="experience-title" />
+
+  <div class="md:grid md:grid-cols-12 md:gap-8">
+    <ol class="relative md:col-span-10 md:col-start-3" data-timeline>
+      <span
+        class="absolute bottom-2 left-0 top-2 w-[2px] origin-top bg-accent"
+        aria-hidden="true"
+        data-timeline-line></span>
+      {
+        experience.map((job) => (
+          <li class="relative pb-12 pl-8 last:pb-0 md:pl-12">
+            <span
+              class="absolute left-[-4px] top-[0.45rem] h-[10px] w-[10px] border-2 border-accent bg-bg"
+              aria-hidden="true"
+            />
+            <p class="label mb-2">{job.when}</p>
+            <h3 class="text-[clamp(1.75rem,3vw,2.25rem)]">{job.role}</h3>
+            <p class="label mt-1 !text-body">{job.org}</p>
+            <p class="mt-4 max-w-[40rem]">{job.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

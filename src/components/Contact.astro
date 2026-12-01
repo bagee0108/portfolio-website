@@ -1,0 +1,33 @@
+---
+import { person } from '../data/site';
+---
+
+<section aria-labelledby="contact-title" id="contact" class="wrap py-20 md:py-32">
+  <div class="grid gap-3 border-t border-rule pt-5 md:grid-cols-12 md:gap-8">
+    <p class="label md:col-span-2" aria-hidden="true">05</p>
+    <div class="md:col-span-10">
+      <h2 id="contact-title" class="max-w-[11ch] text-[clamp(3rem,9vw,6.5rem)] leading-[0.95]">
+        Open to Summer 2027 <em class="text-accent">internships.</em>
+      </h2>
+      <p class="mt-8 max-w-[34rem] text-[1.125rem]">
+        SWE, full-stack or AI/ML. Based in Dallas, happy to relocate.
+      </p>
+      <ul class="mt-10 flex flex-wrap gap-3">
+        <li>
+          <a href={`mailto:${person.email}`} class="btn btn-fill">{person.email}</a>
+        </li>
+        <li>
+          <a href={person.linkedin} class="btn btn-line" target="_blank" rel="noopener"
+            >LinkedIn <span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li>
+          <a href={person.github} class="btn btn-line" target="_blank" rel="noopener"
+            >GitHub <span aria-hidden="true">↗</span></a
+          >
+        </li>
+        <li><a href={person.resume} class="btn btn-line">Resume (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+</section>

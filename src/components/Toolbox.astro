@@ -1,0 +1,31 @@
+---
+import SectionHead from './SectionHead.astro';
+import { toolbox } from '../data/site';
+---
+
+<section aria-labelledby="toolbox-title" class="wrap py-20 md:py-28">
+  <SectionHead num="03" title="Toolbox" id="toolbox-title" />
+
+  <div class="grid grid-cols-2 border-y border-ink lg:grid-cols-4">
+    {
+      toolbox.map((group, i) => (
+        <div
+          class:list={[
+            'border-rule py-7',
+            i % 2 === 1 && 'border-l pl-5 md:pl-7',
+            i >= 2 && 'border-t lg:border-t-0',
+            i === 2 && 'lg:border-l',
+            i > 0 && 'lg:pl-7',
+          ]}
+        >
+          <h3 class="label mb-4 font-mono !text-ink">{group.label}</h3>
+          <ul class="flex flex-col gap-1.5">
+            {group.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

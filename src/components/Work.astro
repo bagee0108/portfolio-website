@@ -1,0 +1,79 @@
+---
+import SectionHead from './SectionHead.astro';
+import ProjectCard from './ProjectCard.astro';
+import { filters, projects } from '../data/site';
+import { assignSpans } from '../lib/spans';
+
+const spans = assignSpans(projects.map((p) => p.big));
+---
+
+<section aria-labelledby="work-title" id="work" class="wrap py-20 md:py-28">
+  <SectionHead num="01" title="Selected work" id="work-title" />
+
+  <div class="mb-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+    {
+      filters.map((f, i) => (
+        <button
+          type="button"
+          class="chip min-h-11 border border-ink px-4 font-mono text-[0.8125rem] text-ink"
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          data-filter={f}
+        >
+          {f}
+        </button>
+      ))
+    }
+  </div>
+  <p class="sr-only" aria-live="polite" data-filter-status></p>
+
+  <ul class="grid gap-6 md:grid-cols-12" data-project-grid>
+    {projects.map((p, i) => <ProjectCard project={p} span={spans[i]!} />)}
+  </ul>
+</section>
+
+<style>
+  .chip {
+    transition:
+      background-color 200ms ease-out,
+      color 200ms ease-out;
+  }
+  .chip:hover {
+    background: var(--card);
+  }
+  .chip[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+</style>
+
+<script>
+  // Filter chips. Re-assigns the 7/5 spans so the visible cards keep
+  // the alternating rhythm.
+  import { assignSpans, spanClass } from '../lib/spans';
+
+  const grid = document.querySelector<HTMLElement>('[data-project-grid]');
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  function apply(filter: string) {
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-project]')];
+    const visible = cards.filter((card) => {
+      const tags = (card.dataset['tags'] ?? '').split(',');
+      const show = filter === 'All' || tags.includes(filter);
+      card.hidden = !show;
+      return show;
+    });
+    const spans = assignSpans(visible.map((c) => c.dataset['big'] === '1'));
+    visible.forEach((card, i) => {
+      card.classList.remove(...Object.values(spanClass));
+      card.classList.add(spanClass[spans[i]!]);
+    });
+    const shown = visible.length;
+    chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset['filter'] === filter)));
+    if (status) status.textContent = `Showing ${shown} project${shown === 1 ? '' : 's'}`;
+  }
+
+  chips.forEach((chip) => chip.addEventListener('click', () => apply(chip.dataset['filter'] ?? 'All')));
+</script>

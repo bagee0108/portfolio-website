@@ -1,0 +1,28 @@
+---
+import SectionHead from './SectionHead.astro';
+import { honours } from '../data/site';
+---
+
+<section aria-labelledby="about-title" id="about" class="wrap py-20 md:py-28">
+  <SectionHead num="04" title="About" id="about-title" />
+
+  <div class="grid gap-12 md:grid-cols-12 md:gap-8">
+    <div class="flex flex-col gap-5 text-[1.125rem] md:col-span-6 md:col-start-3">
+      <p>
+        I’m a CS student at UT Dallas, graduating December 2028. I started with web dev in high
+        school, and lately most of my time goes into AI projects.
+      </p>
+      <p>
+        At SwifTrade I got to put an LLM in front of real customers, which taught me a lot about
+        keeping it from saying something wrong. This summer I want to join a bigger engineering
+        team and learn how they build things.
+      </p>
+    </div>
+    <div class="md:col-span-4">
+      <h3 class="label mb-3 !text-ink">Also</h3>
+      <ul class="border-t border-rule">
+        {honours.map((h) => <li class="border-b border-rule py-3 text-[0.9375rem]">{h}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

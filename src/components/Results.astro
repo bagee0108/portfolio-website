@@ -1,0 +1,33 @@
+---
+import { results } from '../data/site';
+---
+
+<section aria-label="Results" class="wrap">
+  <ul class="grid grid-cols-2 border-y border-ink lg:grid-cols-4">
+    {
+      results.map((r, i) => (
+        <li
+          class:list={[
+            'flex flex-col gap-3 border-rule px-0 py-7 md:py-9',
+            i % 2 === 1 && 'border-l pl-5 md:pl-7',
+            i >= 2 && 'border-t lg:border-t-0',
+            i === 2 && 'lg:border-l lg:pl-7',
+            i > 0 && 'lg:pl-7',
+          ]}
+        >
+          <p class="font-serif text-[clamp(2.25rem,5vw,3.75rem)] leading-none text-ink">
+            {'label' in r ? (
+              <>
+                <span aria-hidden="true">{r.value}</span>
+                <span class="sr-only">{r.label}</span>
+              </>
+            ) : (
+              r.value
+            )}
+          </p>
+          <p class="max-w-[16rem] text-[0.9375rem] leading-snug">{r.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+</section>

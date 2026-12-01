@@ -1,0 +1,39 @@
+---
+import { nav, person } from '../data/site';
+---
+
+<header class="wrap">
+  <nav
+    aria-label="Main"
+    class="flex flex-wrap items-center justify-between gap-x-8 gap-y-1 border-b border-rule py-3 md:py-5"
+  >
+    <a href="/" class="grow-line flex min-h-11 items-center font-mono text-[0.9375rem] text-ink">
+      {person.short}
+    </a>
+    <ul class="-mx-1.5 flex w-full justify-between md:mx-0 md:w-auto md:justify-end md:gap-7">
+      {
+        nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class="label flex min-h-11 items-center whitespace-nowrap px-1.5 !text-ink md:px-0"
+            >
+              <span class="grow-line">{item.label}</span>
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a
+          href={person.resume}
+          target="_blank"
+          rel="noopener"
+          class="label flex min-h-11 items-center whitespace-nowrap px-1.5 !text-ink md:px-0"
+        >
+          <span class="grow-line">Resume <span aria-hidden="true">↗</span></span>
+          <span class="sr-only">(PDF, opens in a new tab)</span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+</header>
