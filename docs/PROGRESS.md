@@ -214,3 +214,31 @@ Open question for Bagee:
   probably still don't all fit in 77 KB. The way out is to drop Motion
   and do the card reflow (FLIP) and hover with GSAP, which is already
   loaded. I'd rather decide that before stage 4.
+
+## Paused after stage 3 (2026-12-02)
+
+Bagee asked to stop here. State when stopped:
+
+- `dev` is at the stage 3 commit plus this note. `origin/dev` is one
+  stage behind (it has stages 1–2). Local `main` has stages 1–2 merged.
+  `origin/main` is still at `8a318bb`. Nothing has been pushed since
+  stage 2.
+- Nothing is parked: no stashes, no side branches, no uncommitted work.
+- Dev server note: a `npm run dev` started before the hero island
+  existed served a stale Vite dependency cache. You'd see "504 Outdated
+  Optimize Dep", then "Cannot read properties of null (reading
+  'useReducer')", and the bars wouldn't move. A fresh
+  `npm run dev -- --force` fixes it, and plain `npm run dev` works after
+  that. The code was fine, and the production build was never
+  affected.
+
+Next:
+
+1. Answer the JS budget question above: is the 150 KB gzipped or raw,
+   and should stage 4 drop Motion for GSAP?
+2. Stage 4, the motion pass: Lenis synced to GSAP's ticker, SplitText
+   heading reveals, card stagger, timeline draw, pinned MarketLens
+   steps on scroll (the `data-step` hooks are ready), hover lift and
+   magnetic buttons, page transitions, and reduced-motion fallbacks.
+3. Stage 5: polish and checks. Lighthouse, OG image, favicon (its 404
+   shows in the dev console now), sitemap.
