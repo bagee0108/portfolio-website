@@ -100,7 +100,7 @@ export const projects: Project[] = [
     title: 'Coppell Community Hub',
     tags: ['Web'],
     big: true,
-    meta: ['TSA State · 2nd place', 'React · Firebase · Tailwind'],
+    meta: ['TSA State · 2nd place', 'React · Firebase · Vite'],
     text: 'Our TSA team’s community site. I was lead dev on a team of 6 and wrote most of the code. We took 2nd at state.',
     visual: {
       kind: 'image',
