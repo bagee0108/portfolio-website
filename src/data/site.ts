@@ -11,7 +11,6 @@ export const person = {
   email: 'bageesaravanan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/bageerathan-saravanakumar',
   github: 'https://github.com/bagee0108',
-  // TODO: add public/resume.pdf. Every resume link points here.
   resume: '/resume.pdf',
 } as const;
 
