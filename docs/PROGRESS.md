@@ -97,3 +97,58 @@ and exported to PDF.
   Older PDFs came from LibreOffice, which substituted Carlito.
 - One page, about 310 KB, because Word embeds more of the font than
   LibreOffice did.
+
+## Stage 2: case studies (2026-12-01)
+
+Done: `/work/marketlens`, `/work/treewidth` and
+`/work/coppell-community-hub`, built from MDX files in a `work` content
+collection (`src/content/work/`) through one template
+(`src/pages/work/[slug].astro`). Each page has the label, heading, meta
+row, full-width screenshot, numbered sections and a "Next case study"
+link. The chain runs MarketLens → Treewidth → Coppell → MarketLens.
+
+Design choices made along the way:
+
+- **Coppell card stack fixed first** (own commit). The brief said
+  "React · Firebase · Tailwind", but the repo has no Tailwind: its
+  README says plain hand-written CSS, and package.json has no
+  tailwindcss. The card now reads "React · Firebase · Vite".
+- **Step boxes light up on click only, for now.** The five MarketLens
+  steps are buttons. The current one is blue and carries
+  `aria-current="step"`. Enter, Space and click all work, and every
+  step's text stays visible whatever is highlighted. The ScrollTrigger
+  pin that advances them on scroll belongs to the motion pass (stage 4),
+  because that's when GSAP comes in.
+- **Treewidth and Coppell cards keep their live-site links**, as the
+  brief says, and gain a small "Case study →" link in the card footer.
+  It's a separate tab stop, so the card's focus ring now only shows for
+  the main card link.
+- **Treewidth facts come from the released version.** Its `origin/main`
+  is still `bd48036`, where the site's 30 algorithms and 607 tests were
+  measured. Its `dev` branch now registers 33 algorithms, unreleased, so
+  the site stays at 30 until that ships. The case study uses only
+  facts that are the same in both READMEs, apart from the graph editor:
+  the released version doesn't have one, so the Limits section says
+  graphs come from presets or a typed edge list.
+- **Coppell's "What I did" is "Under the hood".** The brief says only
+  that Bagee was lead dev and wrote most of the code, and the repo's
+  README credits the whole team. So the section states that once and
+  then lists decisions in the code (theme before React mounts, service
+  worker, per-route code splitting) without saying who wrote each one.
+- **Coppell screenshot.** It uses only the resource directory from the
+  repo's `docs/screenshots`. The forum shot shows member and topic
+  counts that look like demo data, and the events shot uses photos of
+  unknown origin, so neither is republished.
+- **MarketLens screenshots** (`opportunity-score.png`,
+  `forecasting.png`) are byte-identical to `aisutd/marketlens`
+  `docs/screenshots`. "140+ commits" checks out: GitHub's contributor
+  count is 144.
+- **Meta-row URLs wrap only after a dot or slash** (`<wbr>`), and meta
+  links get a 44px hit area.
+
+Checked: `npm run build` (astro check: 0 errors, 0 warnings, 0 hints).
+Headless Chrome on the preview build: all three pages at 375, 768 and
+1440 in light and dark, with no horizontal overflow at any of the 18
+sizes. Keyboard walk: every stop on a case page has a visible ring and
+is at least 44px tall. Enter and Space both move the current step.
+Not checked yet: Lighthouse, which is in the polish stage (5).

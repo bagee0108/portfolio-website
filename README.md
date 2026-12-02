@@ -22,6 +22,9 @@ npm run preview   # serve dist/ locally
   the few shared component classes (`.btn`, `.label`, `.grow-line`).
 - `src/assets/work/` holds the project screenshots. Astro converts them
   to responsive WebP at build time.
+- `src/content/work/` holds the case studies, one MDX file each. The file
+  name is the URL (`/work/<name>`) and `order` sets the "Next case
+  study" chain. The page template is `src/pages/work/[slug].astro`.
 - `src/lib/spans.ts` holds the 7/5 column rule for the project grid,
   shared by the server render and the filter script.
 

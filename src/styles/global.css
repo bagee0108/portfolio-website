@@ -192,6 +192,18 @@
     transform: scaleX(1);
   }
 
+  /* Running text in case study sections */
+  .case-prose > p {
+    max-width: 40rem;
+    font-size: 1.125rem;
+  }
+  .case-prose > * + * {
+    margin-top: 1.25rem;
+  }
+  .case-prose > p + :not(p) {
+    margin-top: 2.5rem;
+  }
+
   /* Plain underlined inline link inside prose */
   .text-link {
     color: var(--ink);

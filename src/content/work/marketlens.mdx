@@ -1,0 +1,74 @@
+---
+title: MarketLens
+label: Artificial Intelligence Society · UT Dallas · Fall 2026
+heading: 'MarketLens: should an Amazon seller stock this product?'
+description: 'Case study: MarketLens scores an Amazon product idea from 0 to 100 with an XGBoost model and forecasts the money before a seller buys inventory.'
+order: 1
+meta:
+  - k: My part
+    v: Top committer, 140+ commits
+  - k: Frontend
+    v: React, Vite, Tailwind, Recharts
+  - k: ML + backend
+    v: XGBoost, FastAPI, ONNX, Cloud Run
+  - k: Code
+    v: github.com/aisutd/marketlens
+    href: https://github.com/aisutd/marketlens
+hero: ../../assets/work/marketlens-landing.png
+heroAlt: 'MarketLens landing page: the headline “Know if it’ll sell before you source it” next to a sample product scored 70 out of 100, with positive and negative factors listed.'
+---
+
+import score from '../../assets/work/marketlens-opportunity-score.png';
+import forecast from '../../assets/work/marketlens-forecasting.png';
+
+<Section num="01" title="The idea">
+
+Sellers usually find out a product flops after they’ve paid for the inventory. MarketLens gives a product idea a score from 0 to 100 and a money forecast before they buy anything.
+
+</Section>
+
+<Section num="02" title="How it works">
+
+<Steps
+  label="How MarketLens works"
+  steps={[
+    { title: 'Describe a product', text: 'The seller enters a product idea, or picks one from the supported catalog.' },
+    { title: 'Score it', text: 'An XGBoost model gives it a score from 0 to 100, compared with products in the same category.' },
+    { title: 'Explain the score', text: 'The factors that pushed the score up and the ones that pulled it down.' },
+    { title: 'Forecast the money', text: 'Sales, revenue, profit, ROI and break-even over 12 and 24 months.' },
+    { title: 'Serve it', text: 'FastAPI, with the scoring model in ONNX on Google Cloud Run.' },
+  ]}
+/>
+
+</Section>
+
+<Section num="03" title="What I did">
+
+<Points>
+  <Point title="Split it into real services">The scoring model and its training code moved into their own folder, next to the API that serves them. The sales forecast became a separate Cloud Run service.</Point>
+  <Point title="Made the score honest">The frontend was sending inputs the model had never trained on. I fixed that, then added score bands with real odds and a plain-word meaning for each.</Point>
+  <Point title="Cleaned up the frontend">Shared components and color tokens, plus accessibility work: visible keyboard focus, no text under 12px, and support for reduced motion.</Point>
+</Points>
+
+</Section>
+
+<Shots
+  shots={[
+    {
+      src: score,
+      alt: 'MarketLens product opportunity page for a wireless Bluetooth mouse: a score of 87 out of 100 labelled Strong, with factors marked plus (star rating, rating rank in the category) and minus (title wording, title meaning).',
+      caption: 'The score, with the factors behind it.',
+    },
+    {
+      src: forecast,
+      alt: 'MarketLens financial comparison page: bar charts of estimated revenue ($29,348 at 12 months, $51,360 at 24) and net profit ($7,566 at 12 months, $13,312 at 24).',
+      caption: 'Revenue and profit forecasts over 12 and 24 months.',
+    },
+  ]}
+/>
+
+<Section num="04" title="Limits">
+
+The forecast models were trained on simulated sales and cost data built from an Amazon product dataset, so we haven’t measured real-world accuracy yet. The site says that up front.
+
+</Section>

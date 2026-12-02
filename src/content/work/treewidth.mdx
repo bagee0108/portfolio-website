@@ -1,0 +1,54 @@
+---
+title: Treewidth
+label: Personal project · 2026 · Live
+heading: 'Treewidth: learn algorithms by watching them run'
+description: 'Case study: Treewidth, a DSA visualizer where every run is computed ahead of time, so you can step backwards, scrub and jump like a video. 30 algorithms, 607 tests.'
+order: 2
+meta:
+  - k: My part
+    v: Solo project, all of it
+  - k: Built with
+    v: TypeScript, React, Vite, Vitest
+  - k: Live
+    v: dsa-visualizer-bagee0108.vercel.app
+    href: https://dsa-visualizer-bagee0108.vercel.app
+  - k: Code
+    v: github.com/bagee0108/DSA-Visualizer
+    href: https://github.com/bagee0108/DSA-Visualizer
+hero: ../../assets/work/treewidth.png
+heroAlt: 'Treewidth home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel for an AVL tree run.'
+---
+
+<Section num="01" title="The idea">
+
+If an animation only plays forwards and you miss the step that matters, you start over. Treewidth computes every frame of a run before it plays, so you can scrub it like a video: step backwards as easily as forwards, jump to any point, and watch the comparison and swap counters rewind with you.
+
+It’s built as a study tool. The code panel, the call stack and the counters all follow the same frame. It covers 30 algorithms across arrays, trees, graphs, dynamic programming, strings and backtracking.
+
+</Section>
+
+<Section num="02" title="How it works">
+
+<Points>
+  <Point title="A frame is the whole picture">Each frame holds the complete visual state, never a change from the last one. That’s what makes stepping backwards as cheap as stepping forwards, and scrubbing exact.</Point>
+  <Point title="Algorithms are pure">Each algorithm is a generator: the same input gives the same frames. Even “random” inputs are seeded and written into the URL, so a link replays the exact run.</Point>
+  <Point title="Renderers just draw">A renderer gets one frame and turns it into SVG. It can’t reach the playback state or the algorithm’s internals, so the two sides never get tangled.</Point>
+</Points>
+
+</Section>
+
+<Section num="03" title="What I did">
+
+<Points>
+  <Point title="Kept memory small">Frames that don’t change the array share one frozen snapshot, so a 5,000-frame run over 200 elements allocates a few hundred arrays. Runs are capped at 120,000 frames.</Point>
+  <Point title="Made the URL the run">The query string holds the input and options, so the back button replays your history and “Copy link” hands over a bookmark. Only non-default values go in, so links stay short.</Point>
+  <Point title="Tested the generators">607 tests in 63 files check the algorithm generators, the part every frame comes from.</Point>
+</Points>
+
+</Section>
+
+<Section num="04" title="Limits">
+
+Red-black trees only show insertion. Deletion has six fix-up cases and deserves its own screen, so the input parser rejects a delete instead of quietly ignoring it. The Sudoku solver knows two deductions and guesses after that, which keeps every frame a single step you can explain. Graphs come from presets or a typed edge list, and a custom graph too big for a 4,000-character URL plays but can’t be shared as a link.
+
+</Section>

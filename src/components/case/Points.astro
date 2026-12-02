@@ -1,0 +1,23 @@
+---
+/** Ruled row of short titled points (wraps <Point> children). */
+---
+
+<div class="points grid border-y border-ink md:grid-cols-3">
+  <slot />
+</div>
+
+<style>
+  .points :global(> .point + .point) {
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 768px) {
+    .points :global(> .point + .point) {
+      border-top: 0;
+      border-left: 1px solid var(--rule);
+      padding-left: 1.75rem;
+    }
+    .points :global(> .point) {
+      padding-right: 1.75rem;
+    }
+  }
+</style>

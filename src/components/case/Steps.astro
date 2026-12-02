@@ -1,0 +1,103 @@
+---
+/**
+ * Numbered process boxes. One step is "current" and filled blue; clicking
+ * (or Enter / Space on) a step makes it current. Every step's text is
+ * always visible, so nothing depends on the highlight.
+ *
+ * Stage 4 (motion pass) adds the ScrollTrigger pin that advances the
+ * current step on scroll; the markup and the data-step hooks are ready.
+ */
+interface Step {
+  title: string;
+  text: string;
+}
+interface Props {
+  steps: Step[];
+  /** Accessible name for the list, e.g. "How MarketLens works". */
+  label: string;
+}
+const { steps, label } = Astro.props;
+---
+
+<ol
+  class="steps grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-5"
+  aria-label={label}
+  data-steps
+>
+  {
+    steps.map((s, i) => (
+      <li class="flex bg-card">
+        <button
+          type="button"
+          class="step flex w-full flex-col gap-3 p-5 text-left md:p-6"
+          data-step
+          aria-current={i === 0 ? 'step' : undefined}
+        >
+          <span class="step-num font-mono text-[0.8125rem] tracking-wide">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <span class="step-title font-serif text-[1.625rem] leading-[1.05]">{s.title}</span>
+          <span class="step-text text-[0.9375rem] leading-normal">{s.text}</span>
+        </button>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .step {
+    min-height: 44px;
+    cursor: pointer;
+    background: var(--card);
+    transition:
+      background-color 300ms ease-out,
+      color 300ms ease-out;
+  }
+  .step-num {
+    color: var(--muted);
+  }
+  .step-title {
+    color: var(--ink);
+  }
+  .step-text {
+    color: var(--body);
+  }
+  .step:hover .step-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+  .step[aria-current='step'] {
+    background: var(--accent);
+  }
+  .step[aria-current='step'] :is(.step-num, .step-title, .step-text) {
+    color: var(--on-accent);
+  }
+  .step:focus-visible {
+    outline-offset: -4px;
+  }
+  .step[aria-current='step']:focus-visible {
+    outline-color: var(--on-accent);
+  }
+  .step > span {
+    transition: color 300ms ease-out;
+  }
+  /* The last box spans the row when five steps sit two to a row. */
+  @media (min-width: 640px) and (max-width: 1023.98px) {
+    .steps > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  for (const list of document.querySelectorAll<HTMLElement>('[data-steps]')) {
+    const steps = [...list.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    for (const step of steps) {
+      step.addEventListener('click', () => {
+        for (const s of steps) s.removeAttribute('aria-current');
+        step.setAttribute('aria-current', 'step');
+      });
+    }
+  }
+</script>

@@ -50,6 +50,8 @@ export interface Project {
   href?: string;
   external?: boolean;
   cta?: string;
+  /** Case study page, when the card itself leads to a live site. */
+  caseStudy?: string;
   note?: string;
 }
 
@@ -94,6 +96,7 @@ export const projects: Project[] = [
     href: 'https://dsa-visualizer-bagee0108.vercel.app',
     external: true,
     cta: 'Open the live site',
+    caseStudy: '/work/treewidth',
   },
   {
     id: 'coppell-community-hub',
@@ -110,6 +113,7 @@ export const projects: Project[] = [
     href: 'https://coppellcommunityhub.netlify.app',
     external: true,
     cta: 'Open the live site',
+    caseStudy: '/work/coppell-community-hub',
   },
   {
     id: 'vehicle-dynamics',
