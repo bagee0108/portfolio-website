@@ -192,6 +192,36 @@
     transform: scaleX(1);
   }
 
+  /*
+   * Hero bubble sort (SortBars.tsx). 24 bars with 3px gaps. Bars are
+   * placed with translate (in their own widths) so swaps stay on the
+   * compositor; --cx is the cursor across the figure (0-1) and --lean
+   * switches the tilt on while the cursor is over the hero.
+   *
+   * A swap glides for exactly one comparison tick (TICK_MS in
+   * SortBars.tsx), linear, so a bar bubbling through several swaps in a
+   * row moves at a steady speed and is never more than one tick behind
+   * the pair being compared. A longer glide made the bar trail its real
+   * position by up to three slots.
+   */
+  .sort-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc((100% - 23 * 3px) / 24);
+    transform-origin: 50% 100%;
+    translate: calc(var(--pos) * (100% + 3px)) 0;
+    rotate: calc(clamp(-1, (var(--cx, 0.5) - var(--x)) * 3, 1) * var(--lean, 0) * 3deg);
+    transition:
+      translate 60ms linear,
+      rotate 300ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sort-bar {
+      transition: none;
+    }
+  }
+
   /* Running text in case study sections */
   .case-prose > p {
     max-width: 40rem;

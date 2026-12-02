@@ -1,12 +1,6 @@
 ---
 import { person } from '../data/site';
-
-// Static, server-rendered starting state for the bubble-sort figure.
-// The live animation replaces the behaviour of this markup in a later step.
-const start = [
-  14, 3, 21, 8, 17, 1, 24, 11, 6, 19, 2, 13, 23, 9, 16, 4, 20, 12, 7, 22, 10, 18, 5, 15,
-];
-const max = start.length;
+import SortBars from './SortBars';
 ---
 
 <section aria-labelledby="hero-title" class="wrap pb-16 pt-12 md:pb-24 md:pt-20">
@@ -29,28 +23,8 @@ const max = start.length;
       </div>
     </div>
 
-    <figure class="self-end lg:col-span-5" data-sort-figure>
-      <div
-        class="flex h-56 items-end gap-[3px] border-b border-ink md:h-72"
-        role="img"
-        aria-label="24 bars of different heights, to be sorted shortest to tallest by bubble sort"
-      >
-        {
-          start.map((v) => (
-            <span
-              class="block flex-1 bg-muted/50"
-              style={`height:${(v / max) * 100}%`}
-            />
-          ))
-        }
-      </div>
-      <figcaption class="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <span class="label">bubble sort, live · pass 0 of 23</span>
-        <span class="flex gap-2">
-          <button type="button" class="btn btn-line min-h-11 px-4" disabled>Shuffle</button>
-          <button type="button" class="btn btn-line min-h-11 px-4" disabled>Sort</button>
-        </span>
-      </figcaption>
-    </figure>
+    <div class="self-end lg:col-span-5">
+      <SortBars client:idle />
+    </div>
   </div>
 </section>

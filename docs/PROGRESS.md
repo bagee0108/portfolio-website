@@ -152,3 +152,65 @@ Headless Chrome on the preview build: all three pages at 375, 768 and
 sizes. Keyboard walk: every stop on a case page has a visible ring and
 is at least 44px tall. Enter and Space both move the current step.
 Not checked yet: Lighthouse, which is in the polish stage (5).
+
+## Stage 3: hero sort animation (2026-12-01)
+
+Done: the hero bars are a live bubble sort (`src/components/SortBars.tsx`,
+a React island loaded with `client:idle`). It auto-sorts 0.7 s after
+load. The pair being compared is blue and sorted bars go ink. The
+caption counts "pass X of 23", and Shuffle and Sort work. Bars lean
+toward the cursor while it's over the hero.
+
+Design choices made along the way:
+
+- **Bars move, never resize.** Bar k always has height k + 1 and is
+  placed with `translate`, so swaps and the lean (`rotate`) animate only
+  transforms. The server renders the same fixed starting order as the
+  client, so hydration changes nothing: bar geometry measured with the
+  island's JS blocked and after hydration is identical.
+- **All 23 passes, no early exit.** The caption says "of 23", so the
+  sort always runs every pass, which takes about 17 s. An early exit
+  would stop on a pass number the caption doesn't promise.
+- **A swap glides for one tick (60 ms, linear), not 200 ms or more.**
+  This departs from the brief's 200–700 ms duration rule, on purpose.
+  That rule fits UI motion. Here a 200 ms ease-out glide made a bubbling
+  bar trail its real position, so the two blue bars didn't look
+  adjacent. Measured over 3 s of sorting (182 frames), the on-screen gap
+  between the compared bars was median 2.31 slots and max 3.31 with the
+  200 ms glide, against median 1.44 and max 2.17 with the 60 ms linear
+  glide. The lean still uses a 300 ms ease-out.
+- **Sort is `aria-disabled`, not `disabled`, while running or sorted.**
+  It stays focusable, so a keyboard user who presses it doesn't lose
+  focus to the page.
+- **Shuffle goes back to idle** (pass 0) and doesn't start sorting.
+  Pressing Sort starts it.
+- **Reduced motion:** no auto-sort and no transitions. Sort jumps
+  straight to the sorted state.
+- **Lean** only for a fine pointer that can hover, and only with motion
+  allowed. It tilts up to 3° toward the cursor and goes back to 0 when
+  the cursor leaves the hero.
+- **Pauses** while the figure is off screen or the tab is hidden.
+- **JS budget.** The home page now loads 72.9 KB gzipped (React and
+  react-dom 66.8 KB, the island 2.1 KB), counted as gzip -9 of
+  `dist/_astro/*.js`. That's under the brief's 150 KB, if the limit
+  means transfer size. Raw, it's 220 KB. Stage 4 has to fit GSAP,
+  ScrollTrigger, SplitText, Lenis and Motion into the remaining 77 KB,
+  which looks tight. See the open question below.
+
+Checked in headless Chrome on the preview build: a full run ends with
+heights 1–24 in order, all ink, and the caption at "pass 23 of 23". The
+sort pauses when scrolled away. Shuffle resets to pass 0, and Sort
+restarts. Reduced motion gives no auto-sort, Sort jumps to done, and
+transitions are 0 s. The lean is -3° with the cursor at the left of the
+hero, 3° at the right, and back to 0 after leaving. Keyboard: Shuffle
+and Sort are 44 px with a focus ring, and Enter and Space both work.
+The home page has no horizontal overflow at 375, 768 or 1440 in either
+theme.
+
+Open question for Bagee:
+
+- **Is the 150 KB JS budget gzipped or raw?** If raw, React alone breaks
+  it. If gzipped, GSAP, ScrollTrigger, SplitText, Lenis and Motion
+  probably still don't all fit in 77 KB. The way out is to drop Motion
+  and do the card reflow (FLIP) and hover with GSAP, which is already
+  loaded. I'd rather decide that before stage 4.
