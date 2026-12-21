@@ -48,15 +48,6 @@ const headingId = `project-${p.id}`;
         </div>
       )
     }
-    {
-      p.visual.kind === 'placeholder' && (
-        <div class="flex aspect-[16/10] p-4">
-          <div class="flex flex-1 items-center justify-center border border-dashed border-rule">
-            <p class="label">{p.visual.text}</p>
-          </div>
-        </div>
-      )
-    }
   </div>
 
   <div class="flex flex-1 flex-col gap-4 p-5 md:p-7">

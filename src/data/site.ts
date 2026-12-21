@@ -28,13 +28,12 @@ export const results = [
   { value: '2nd', text: 'TSA State Webmaster (Texas)' },
 ] as const;
 
-export type Tag = 'AI' | 'Web' | 'C++';
-export const filters = ['All', 'AI', 'Web', 'C++'] as const;
+export type Tag = 'AI' | 'Web';
+export const filters = ['All', 'AI', 'Web'] as const;
 
 type Visual =
   | { kind: 'image'; src: ImageMetadata; alt: string }
-  | { kind: 'swiftrade' }
-  | { kind: 'placeholder'; text: string };
+  | { kind: 'swiftrade' };
 
 export interface Project {
   id: string;
@@ -113,16 +112,6 @@ export const projects: Project[] = [
     external: true,
     cta: 'Open the live site',
     caseStudy: '/work/coppell-community-hub',
-  },
-  {
-    id: 'vehicle-dynamics',
-    title: 'Vehicle Dynamics Simulation',
-    tags: ['C++'],
-    big: false,
-    meta: ['Personal project', 'C++ · Unreal Engine 5'],
-    text: 'A C++ sim in Unreal Engine 5 that models how tires wear down on different terrain and in different weather.',
-    // TODO: replace with a clip of the simulation.
-    visual: { kind: 'placeholder', text: 'Clip coming soon' },
   },
 ];
 
