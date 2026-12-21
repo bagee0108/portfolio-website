@@ -89,7 +89,7 @@ export const projects: Project[] = [
     visual: {
       kind: 'image',
       src: treewidthHome,
-      alt: 'Treewidth home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel for an AVL tree run.',
+      alt: 'Treewidth home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel at the end of an AVL tree run, with 20 at the root and 10 and 30 below it.',
     },
     href: 'https://treewidth.vercel.app',
     external: true,
