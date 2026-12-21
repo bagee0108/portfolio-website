@@ -7,6 +7,7 @@ import { results } from '../data/site';
     {
       results.map((r, i) => (
         <li
+          data-reveal
           class:list={[
             'flex flex-col gap-3 border-rule px-0 py-7 md:py-9',
             i % 2 === 1 && 'border-l pl-5 md:pl-7',

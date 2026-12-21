@@ -4,8 +4,8 @@
  * (or Enter / Space on) a step makes it current. Every step's text is
  * always visible, so nothing depends on the highlight.
  *
- * Stage 4 (motion pass) adds the ScrollTrigger pin that advances the
- * current step on scroll; the markup and the data-step hooks are ready.
+ * On wide screens with motion allowed, src/scripts/motion.ts pins the
+ * section and advances the current step on scroll.
  */
 interface Step {
   title: string;

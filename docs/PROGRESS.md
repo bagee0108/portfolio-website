@@ -352,3 +352,85 @@ All nine items are done on `dev` except what needs Bagee:
   Inspector).
 - Optional: per-page share images for the case studies (their hero
   screenshots), and the motion pass (GSAP + Lenis, budget gzipped).
+
+## Stage 4: motion pass (2026-12-21)
+
+Bagee said go. Added two dependencies, `gsap` 3.15.1 (SplitText and Flip
+are in the free package now) and `lenis` 1.3.32. Motion (the library) is
+dropped as planned: GSAP covers the card reflow.
+
+Done, all in `src/scripts/motion.ts` unless noted:
+
+- **Lenis smooth scrolling**, on GSAP's ticker so ScrollTrigger reads the
+  same frame. Touch scrolling stays native. Same-page anchors (nav, "See
+  the work", skip link) glide through Lenis, push the hash and move focus
+  to the target, like a native jump.
+- **Heading reveals:** section headings rise line by line from a mask
+  (SplitText, 700 ms, 80 ms stagger). SplitText keeps the heading's
+  accessible name as `aria-label`; section `aria-labelledby` still reads
+  "Selected work" and so on.
+- **Fade-up reveals** for project cards, result tiles and experience
+  entries (600 ms, 80 ms stagger, in batches as they enter).
+- **Timeline** line draws down, scrubbed to scroll.
+- **MarketLens steps** (≥1024 px, where all five share a row): the
+  section holds in the middle of the viewport for 1.75 screens of scroll
+  while the current step walks 1→5. Clicking still works.
+- **Filter reflow** with Flip in `Work.astro`: cards glide to their new
+  slots in 500 ms; cards that leave or arrive fade.
+- **Hover lift** on cards (4 px, CSS) and **magnetic buttons** (up to
+  6×4 px toward the cursor, fine pointers only).
+- **Page transitions** through the browser's cross-document View
+  Transitions (CSS only, no router): old page fades out in 200 ms, new
+  one fades up in 350 ms, the nav stays put. Chrome/Edge 126+ and Safari
+  18.2+; other browsers navigate as before.
+- The footer names GSAP and Lenis again, now that they're true.
+
+Design choices made along the way:
+
+- **Nothing is hidden up front.** Reveals only touch elements that start
+  below the fold, and only once this script runs, so the page is
+  complete without JS and there's no flash on load. They animate opacity
+  and transform, never visibility, so content waiting to reveal stays
+  focusable: tabbing to it scrolls it in and reveals it.
+- **Reduced motion gets a static page.** Everything is inside
+  `gsap.matchMedia`, so it isn't built at all (and is torn down if the
+  setting changes while the page is open). The filter applies instantly
+  and the view transition and hover lift are behind the same media query.
+- **The pin holds the whole section, centred, not the steps row.** The
+  row alone floated in an empty screen without its heading. Pin spacing
+  is forced on: the case page's sections sit in a flex column, where
+  ScrollTrigger turns it off by default and the next section scrolled
+  underneath the pinned one (seen in screenshots, fixed).
+- **Anchors use Lenis' own scroll-margin handling.** Adding the margin by
+  hand landed `#work` at 48 px instead of the native 24.
+- **Durations stay inside the brief's 200–700 ms**, except the scrubbed
+  timeline, which follows the scroll.
+
+JS budget (gzip -9 of the JS files Chrome actually requests): home
+136.1 KB, up from 72.9 KB (React 65.4, GSAP core 27.2, motion module
+with ScrollTrigger, SplitText and Lenis 28.5, Flip in the filter chunk
+10.0, the hero island 2.0, the Astro island runtime 3.1). Case pages
+55.7 KB. Under the 150 KB budget, read as gzipped, with 13.9 KB left on
+the home page.
+
+Checked in headless Chrome on the preview build (1440×900 unless
+noted), 17 scripted checks, all passing: nothing on screen is hidden at
+load and 7 below-fold elements wait; a wheel scroll to the bottom leaves
+every reveal at full opacity, all 4 headings split with every line
+settled, the timeline at scaleY 1, and no horizontal overflow; "See the
+work" lands `#work` at 24 px with focus on it and the hash set; AI, Web
+and All filters end on the right spans with no inline position,
+transform or opacity left; focusing a below-fold card scrolls it in and
+reveals it; the steps walk 1→5 (also at 1024×768 and 1920×1080, section
+held still while they do); at 768 there is no pin and the step stays
+put; reduced motion has no Lenis, nothing hidden, no split, no inline
+styles and an instant filter. Magnetic pull is 6×4 px and returns to 0;
+none under reduced motion. A link to a case study fires a view
+transition (`pageswap` has one), and doesn't under reduced motion.
+Keyboard walk: 22 stops on home and 15 on MarketLens, each scrolled into
+view, fully visible (the hero's Sort at 50% while it runs is by design)
+and with a focus ring. No console errors or warnings. Screenshots of the
+pinned steps at 1024, 1440 and 1920, light and dark.
+
+Not checked: Safari and Firefox (no browsers for them here), real
+touch devices, and Lighthouse.

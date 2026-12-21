@@ -247,3 +247,48 @@
     text-decoration-color: var(--accent);
   }
 }
+
+/*
+ * Motion that needs no JS. Hover lift on project cards, and page
+ * transitions between pages through the browser's own cross-document
+ * View Transitions (Chrome and Edge 126+, Safari 18.2+; other browsers
+ * just navigate). Both only when the visitor allows motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 200ms ease-out both vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 350ms ease-out both vt-in;
+  }
+  /* The nav is the same on every page, so it stays put. */
+  .site-nav {
+    view-transition-name: site-nav;
+  }
+
+  @media (hover: hover) {
+    .project {
+      transition:
+        translate 300ms ease-out,
+        box-shadow 300ms ease-out;
+    }
+    .project:hover {
+      translate: 0 -4px;
+      box-shadow: var(--shadow);
+    }
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
