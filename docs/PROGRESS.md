@@ -44,7 +44,7 @@ Open questions for Bagee:
 
 - The DSA capture shows the tree player still empty (headless Chrome
   catches it before the animation draws). A hand-taken screenshot would
-  be better.
+  be better. (Retaken 2026-12-21 at the run's last frame; see below.)
 
 ## DSA Visualizer is now Treewidth (2026-12-01)
 
@@ -281,6 +281,7 @@ give AI 2 cards (7|5), Web 3 (7|5, 7). Sitemap lists the 4 pages and
 each page carries its canonical. `/resume.pdf` serves the new file.
 
 Still open: favicon and OG image (stage 5), the Treewidth screenshot.
+(Both done since: see the next two sections.)
 
 ## Favicon and link preview (2026-12-21)
 
@@ -319,3 +320,35 @@ Chrome uses the SVG icon. All four files serve 200 with the right
 content type. Not checked: how LinkedIn, Slack or iMessage actually
 render the preview. That needs the site deployed; LinkedIn's Post
 Inspector will show it once it is.
+
+## Treewidth screenshot retaken (2026-12-21)
+
+The old capture caught the hero player at frame 1 of 29 with an empty
+tree, and the path rail below it not yet drawn. The new one is taken
+the same way (headless Chrome, 1440×900 at 2×, dark theme, live site at
+treewidth.vercel.app) but waits until the counter reads "frame 29 /
+29": a finished AVL run with 20 at the root and 10 and 30 below it, and
+the caption "Done: 3 nodes, height 2, 2 rotation(s)". The player plays
+at about 2 frames a second and loops, so the capture polls the counter
+every 100 ms. The alt text on the card and the case study now
+describes the finished tree.
+
+Checked: build clean; the card and the case study page at 1440 in
+both themes show the new image with the new alt text.
+
+## Where this leaves the launch list (2026-12-21)
+
+All nine items are done on `dev` except what needs Bagee:
+
+- **Push and deploy.** `dev` is ahead of `origin/dev` by stage 3 and
+  everything since. Nothing is pushed. Merging to `main` and deploying
+  are Bagee's call.
+- **Vercel project name** must be `bageerathan` for `site` to be right.
+- **PR 1** (Treewidth link on `main`) is still open.
+- **Resume .docx:** the Coppell GitHub link should be
+  `bagee0108/Coppell-Community-Hub`, and exporting from Word brings
+  Calibri back.
+- **Link previews** can only be checked once deployed (LinkedIn Post
+  Inspector).
+- Optional: per-page share images for the case studies (their hero
+  screenshots), and the motion pass (GSAP + Lenis, budget gzipped).
