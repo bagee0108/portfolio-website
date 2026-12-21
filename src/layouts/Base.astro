@@ -14,6 +14,9 @@ const {
   description = 'CS student at UT Dallas building AI tools and web apps. Open to Summer 2027 SWE, full-stack and AI/ML internships.',
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Link preview, rendered by scripts/brand/render.mjs from scripts/brand/og.html.
+const ogImage = new URL('/og.png', Astro.site);
+const ogImageAlt = `${person.name}: CS at UT Dallas, AI tools and web apps. Beside the name, a row of bars midway through a bubble sort.`;
 ---
 
 <!doctype html>
@@ -25,6 +28,19 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />

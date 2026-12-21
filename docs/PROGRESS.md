@@ -281,3 +281,41 @@ give AI 2 cards (7|5), Web 3 (7|5, 7). Sitemap lists the 4 pages and
 each page carries its canonical. `/resume.pdf` serves the new file.
 
 Still open: favicon and OG image (stage 5), the Treewidth screenshot.
+
+## Favicon and link preview (2026-12-21)
+
+Done: `favicon.svg`, `favicon.ico` (32 px), `apple-touch-icon.png`
+(180 px) and `og.png` (1200×630) in `public/`, with icon links and
+Open Graph / Twitter tags in the base layout.
+
+Design choices made along the way:
+
+- **The mark is the hero's sort, reduced to four bars.** Three ascending
+  ink bars and a tallest one in accent blue, on the light background.
+  It has its own background square, so it reads on light and dark tabs
+  alike and needs no dark variant. No letters, because a webfont can't
+  load inside a favicon.
+- **The share image is the hero in miniature:** the mono label, the name
+  with the surname in blue italic (blue text at display size only, as
+  everywhere), and bars mid-sort: the last three in place in ink, one
+  pair compared in blue, the rest muted. Light theme only, since link
+  previews have no dark mode.
+- **One share image for every page.** The case studies keep their own
+  title and description in the tags. Per-page images (their hero
+  screenshots) would be a later step if wanted.
+- **Rendered, not drawn by hand.** `scripts/brand/render.mjs` drives the
+  installed Chrome over the DevTools protocol with Node's built-in
+  fetch and WebSocket, so no dependency is added. It renders
+  `scripts/brand/og.html` and the favicon SVG. The `.ico` is a 32 px PNG
+  inside an ICO header (valid since Windows Vista). Rerun it after
+  changing either source.
+- `og:image` and `og:url` are absolute, built from `site`, so they
+  follow the domain when it changes.
+
+Checked: `npm run build` (0 errors, 0 warnings, 0 hints). Headless
+Chrome on the preview build loaded all 4 pages with no request at 400
+or above and no failed request; the earlier favicon 404 is gone, and
+Chrome uses the SVG icon. All four files serve 200 with the right
+content type. Not checked: how LinkedIn, Slack or iMessage actually
+render the preview. That needs the site deployed; LinkedIn's Post
+Inspector will show it once it is.

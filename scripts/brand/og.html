@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Source of public/og.png (1200x630). Render with: node scripts/brand/render.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400&display=block" />
+<style>
+  * { margin: 0; box-sizing: border-box; }
+  html, body { width: 1200px; height: 630px; background: #f4f1ea; color: #141414; }
+  body { padding: 72px 80px; display: flex; flex-direction: column; justify-content: space-between; }
+  .label { font: 400 22px/1.4 'JetBrains Mono', monospace; letter-spacing: 0.02em; color: #5a5650; }
+  h1 { font: 400 112px/0.95 'Instrument Serif', serif; letter-spacing: -0.01em; }
+  h1 em { display: block; color: #2f5bea; }
+  .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
+  .bars { flex: none; display: flex; align-items: flex-end; gap: 5px; height: 300px; border-bottom: 2px solid #141414; }
+  .bars span { width: 14px; background: #141414; }
+  .bars span.on { background: #2f5bea; }
+  .bars span.off { background: rgb(90 86 80 / 0.5); }
+</style>
+</head>
+<body>
+  <p class="label">CS @ UT Dallas · AI tools and web apps</p>
+  <div class="row">
+    <h1>Bageerathan<em>Saravanakumar</em></h1>
+    <div class="bars" aria-hidden="true"></div>
+  </div>
+  <script>
+    // Mid-sort, like the hero: the tallest bars already in place (ink),
+    // one pair being compared (blue), the rest unsorted (muted).
+    const order = [5, 1, 8, 3, 10, 0, 6, 2, 12, 4, 9, 7, 11, 13, 14, 15];
+    const bars = document.querySelector('.bars');
+    order.forEach((h, i) => {
+      const s = document.createElement('span');
+      s.style.height = `${((h + 1) / 16) * 100}%`;
+      s.className = i >= 13 ? '' : i === 11 || i === 12 ? 'on' : 'off';
+      bars.append(s);
+    });
+  </script>
+</body>
+</html>
