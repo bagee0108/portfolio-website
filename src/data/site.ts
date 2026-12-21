@@ -11,7 +11,6 @@ export const person = {
   email: 'bageesaravanan@gmail.com',
   linkedin: 'https://www.linkedin.com/in/bageerathan-saravanakumar',
   github: 'https://github.com/bagee0108',
-  // TODO: add public/resume.pdf. Every resume link points here.
   resume: '/resume.pdf',
 } as const;
 
@@ -29,13 +28,12 @@ export const results = [
   { value: '2nd', text: 'TSA State Webmaster (Texas)' },
 ] as const;
 
-export type Tag = 'AI' | 'Web' | 'C++';
-export const filters = ['All', 'AI', 'Web', 'C++'] as const;
+export type Tag = 'AI' | 'Web';
+export const filters = ['All', 'AI', 'Web'] as const;
 
 type Visual =
   | { kind: 'image'; src: ImageMetadata; alt: string }
-  | { kind: 'swiftrade' }
-  | { kind: 'placeholder'; text: string };
+  | { kind: 'swiftrade' };
 
 export interface Project {
   id: string;
@@ -50,6 +48,8 @@ export interface Project {
   href?: string;
   external?: boolean;
   cta?: string;
+  /** Case study page, when the card itself leads to a live site. */
+  caseStudy?: string;
   note?: string;
 }
 
@@ -89,18 +89,19 @@ export const projects: Project[] = [
     visual: {
       kind: 'image',
       src: treewidthHome,
-      alt: 'Treewidth home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel for an AVL tree run.',
+      alt: 'Treewidth home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel at the end of an AVL tree run, with 20 at the root and 10 and 30 below it.',
     },
-    href: 'https://dsa-visualizer-bagee0108.vercel.app',
+    href: 'https://treewidth.vercel.app',
     external: true,
     cta: 'Open the live site',
+    caseStudy: '/work/treewidth',
   },
   {
     id: 'coppell-community-hub',
     title: 'Coppell Community Hub',
     tags: ['Web'],
     big: true,
-    meta: ['TSA State · 2nd place', 'React · Firebase · Tailwind'],
+    meta: ['TSA State · 2nd place', 'React · Firebase · Vite'],
     text: 'Our TSA team’s community site. I was lead dev on a team of 6 and wrote most of the code. We took 2nd at state.',
     visual: {
       kind: 'image',
@@ -110,16 +111,7 @@ export const projects: Project[] = [
     href: 'https://coppellcommunityhub.netlify.app',
     external: true,
     cta: 'Open the live site',
-  },
-  {
-    id: 'vehicle-dynamics',
-    title: 'Vehicle Dynamics Simulation',
-    tags: ['C++'],
-    big: false,
-    meta: ['Personal project', 'C++ · Unreal Engine 5'],
-    text: 'A C++ sim in Unreal Engine 5 that models how tires wear down on different terrain and in different weather.',
-    // TODO: replace with a clip of the simulation.
-    visual: { kind: 'placeholder', text: 'Clip coming soon' },
+    caseStudy: '/work/coppell-community-hub',
   },
 ];
 

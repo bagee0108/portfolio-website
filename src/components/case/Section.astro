@@ -1,0 +1,22 @@
+---
+import SectionHead from '../SectionHead.astro';
+
+interface Props {
+  num: string;
+  title: string;
+}
+const { num, title } = Astro.props;
+const id = title
+  .toLowerCase()
+  .replace(/[^a-z0-9]+/g, '-')
+  .replace(/^-|-$/g, '');
+---
+
+<section aria-labelledby={id}>
+  <SectionHead num={num} title={title} id={id} />
+  <div class="md:grid md:grid-cols-12 md:gap-8">
+    <div class="case-prose md:col-span-10 md:col-start-3">
+      <slot />
+    </div>
+  </div>
+</section>

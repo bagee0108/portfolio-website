@@ -1,0 +1,66 @@
+---
+title: Coppell Community Hub
+label: TSA Webmaster · 2025–26 · 2nd place, Texas state
+heading: 'Coppell Community Hub: local help, events and a forum in one place'
+description: 'Case study: Coppell Community Hub, a React and Firebase community site built by a team of six for TSA Webmaster. 2nd place at the Texas state conference.'
+order: 3
+meta:
+  - k: My part
+    v: Lead dev on a team of 6, wrote most of the code
+  - k: Built with
+    v: React, Vite, Firebase Auth + Firestore, plain CSS
+  - k: Live
+    v: coppellcommunityhub.netlify.app
+    href: https://coppellcommunityhub.netlify.app
+  - k: Code
+    v: github.com/bagee0108/Coppell-Community-Hub
+    href: https://github.com/bagee0108/Coppell-Community-Hub
+hero: ../../assets/work/coppell-community-hub.png
+heroAlt: 'Coppell Community Resource Hub home page: the headline “Connecting Coppell Residents with Local Support and Services” above buttons to explore or submit a resource.'
+---
+
+import resources from '../../assets/work/coppell-resources.png';
+
+<Section num="01" title="The idea">
+
+A community site for people in Coppell, TX: a vetted directory of local resources, community events, a neighborhood forum and a blog. We built it for the TSA Webmaster 2025–26 competition and took 2nd at state.
+
+</Section>
+
+<Section num="02" title="How it works">
+
+<Points>
+  <Point title="A directory you can search">Resources sit in Firestore under categories like health, education, housing and volunteering, with search, filters and sorting. Signed-in users can save resources to their account.</Point>
+  <Point title="Places to talk">Residents can start forum topics and publish blog posts. Post HTML goes through DOMPurify before it’s rendered.</Point>
+  <Point title="Accounts and admin">Email sign-up with verification, Google sign-in and password reset. Users with an admin claim get a screen to add, edit and remove resources.</Point>
+</Points>
+
+</Section>
+
+<Section num="03" title="Under the hood">
+
+I was lead dev on a team of six and wrote most of the code. A few of the decisions in it:
+
+<Points>
+  <Point title="No flash of the wrong theme">Dark mode is applied by a small inline script before React mounts, so a dark-mode visitor never sees a white page first.</Point>
+  <Point title="Works offline">A service worker serves static files from its cache first and fetches pages from the network first, so pages a visitor has already opened can still load offline.</Point>
+  <Point title="Loads only what a page needs">Every route is split into its own chunk, so a visitor downloads the page they landed on plus the shared vendor code.</Point>
+</Points>
+
+</Section>
+
+<Shots
+  shots={[
+    {
+      src: resources,
+      alt: 'Coppell Community Resource Directory: a search box, category filters (Health, Education, Volunteering, Events and more, 104 resources in all) and cards for local resources such as Andrew Brown Park.',
+      caption: 'The resource directory, with search and category filters.',
+    },
+  ]}
+/>
+
+<Section num="04" title="Limits">
+
+Forum replies, polls and forum bookmarks live only in the browser’s local storage, so they don’t follow a user to another device. The project is plain JavaScript and has no automated tests.
+
+</Section>

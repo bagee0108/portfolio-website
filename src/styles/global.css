@@ -62,9 +62,10 @@
   --color-tile-ink: var(--tile-ink);
   --color-tile-bar: var(--tile-bar);
 
-  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Families and fallbacks are set in astro.config.mjs (self-hosted). */
+  --font-serif: var(--font-instrument);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-jetbrains);
 
   --radius-*: initial;
   --shadow-lift: var(--shadow);
@@ -192,6 +193,48 @@
     transform: scaleX(1);
   }
 
+  /*
+   * Hero bubble sort (SortBars.tsx). 24 bars with 3px gaps. Bars are
+   * placed with translate (in their own widths) so swaps stay on the
+   * compositor; --cx is the cursor across the figure (0-1) and --lean
+   * switches the tilt on while the cursor is over the hero.
+   *
+   * A swap glides for exactly one comparison tick (TICK_MS in
+   * SortBars.tsx), linear, so a bar bubbling through several swaps in a
+   * row moves at a steady speed and is never more than one tick behind
+   * the pair being compared. A longer glide made the bar trail its real
+   * position by up to three slots.
+   */
+  .sort-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: calc((100% - 23 * 3px) / 24);
+    transform-origin: 50% 100%;
+    translate: calc(var(--pos) * (100% + 3px)) 0;
+    rotate: calc(clamp(-1, (var(--cx, 0.5) - var(--x)) * 3, 1) * var(--lean, 0) * 3deg);
+    transition:
+      translate 60ms linear,
+      rotate 300ms ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sort-bar {
+      transition: none;
+    }
+  }
+
+  /* Running text in case study sections */
+  .case-prose > p {
+    max-width: 40rem;
+    font-size: 1.125rem;
+  }
+  .case-prose > * + * {
+    margin-top: 1.25rem;
+  }
+  .case-prose > p + :not(p) {
+    margin-top: 2.5rem;
+  }
+
   /* Plain underlined inline link inside prose */
   .text-link {
     color: var(--ink);
@@ -203,5 +246,50 @@
   }
   .text-link:hover {
     text-decoration-color: var(--accent);
+  }
+}
+
+/*
+ * Motion that needs no JS. Hover lift on project cards, and page
+ * transitions between pages through the browser's own cross-document
+ * View Transitions (Chrome and Edge 126+, Safari 18.2+; other browsers
+ * just navigate). Both only when the visitor allows motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root) {
+    animation: 200ms ease-out both vt-out;
+  }
+  ::view-transition-new(root) {
+    animation: 350ms ease-out both vt-in;
+  }
+  /* The nav is the same on every page, so it stays put. */
+  .site-nav {
+    view-transition-name: site-nav;
+  }
+
+  @media (hover: hover) {
+    .project {
+      transition:
+        translate 300ms ease-out,
+        box-shadow 300ms ease-out;
+    }
+    .project:hover {
+      translate: 0 -4px;
+      box-shadow: var(--shadow);
+    }
+  }
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
   }
 }

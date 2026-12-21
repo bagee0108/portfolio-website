@@ -1,0 +1,99 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/case/Section.astro';
+import Steps from '../../components/case/Steps.astro';
+import Points from '../../components/case/Points.astro';
+import Point from '../../components/case/Point.astro';
+import Shots from '../../components/case/Shots.astro';
+import { person } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, next: all[(i + 1) % all.length]! },
+  }));
+}
+
+interface Props {
+  entry: CollectionEntry<'work'>;
+  next: CollectionEntry<'work'>;
+}
+const { entry, next } = Astro.props;
+const d = entry.data;
+const { Content } = await render(entry);
+---
+
+<Base title={`${d.title} · ${person.name}`} description={d.description}>
+  <article class="wrap pb-20 pt-10 md:pb-28 md:pt-14">
+    <a href="/#work" class="label inline-flex min-h-11 items-center !text-ink">
+      <span aria-hidden="true">←&nbsp;</span><span class="grow-line">All work</span>
+    </a>
+
+    <header class="mt-8 md:mt-12">
+      <p class="label">{d.label}</p>
+      <h1 class="mt-5 max-w-[22ch] text-[clamp(2.75rem,7vw,5.5rem)]">{d.heading}</h1>
+
+      <dl class="mt-10 grid border-y border-ink sm:grid-cols-2 lg:grid-cols-4 md:mt-14">
+        {
+          d.meta.map((m, i) => (
+            <div
+              class:list={[
+                'border-rule py-5 sm:pr-5',
+                i > 0 && 'border-t sm:border-t-0',
+                i >= 2 && 'sm:border-t lg:border-t-0',
+                i % 2 === 1 && 'sm:border-l sm:pl-5',
+                i === 2 && 'lg:border-l lg:pl-5',
+              ]}
+            >
+              <dt class="label mb-2">{m.k}</dt>
+              <dd class="text-ink">
+                {m.href ? (
+                  <a href={m.href} class="text-link -my-[11px] inline-block break-words py-[11px]" target="_blank" rel="noopener">
+                    {/* URLs wrap after a dot or slash, never mid-word. */}
+                    {m.v.split(/(?<=[./])/).map((part, j) => (
+                      <>
+                        {j > 0 && <wbr />}
+                        {part}
+                      </>
+                    ))}
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ) : (
+                  m.v
+                )}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    <figure class="mt-10 md:mt-14">
+      <Image
+        src={d.hero}
+        alt={d.heroAlt}
+        widths={[800, 1200, 1800, 2272]}
+        sizes="(min-width: 1200px) 1136px, 100vw"
+        loading="eager"
+        class="w-full border border-rule"
+      />
+    </figure>
+
+    <div class="mt-20 flex flex-col gap-20 md:mt-28 md:gap-28">
+      <Content components={{ Section, Steps, Points, Point, Shots }} />
+    </div>
+
+    <nav
+      aria-label="Case studies"
+      class="mt-20 flex flex-wrap items-baseline justify-between gap-4 border-t border-ink pt-6 md:mt-28"
+    >
+      <p class="label">Next case study</p>
+      <a href={`/work/${next.id}`} class="group text-[clamp(2rem,5vw,3.5rem)] font-serif leading-none text-ink">
+        <span class="grow-line">{next.data.title}</span> <span aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </article>
+</Base>
