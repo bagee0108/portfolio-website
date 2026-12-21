@@ -92,7 +92,7 @@ export const projects: Project[] = [
       src: treewidthHome,
       alt: 'Treewidth home page on a dark theme: the headline “Watch the algorithm think.” beside a player panel for an AVL tree run.',
     },
-    href: 'https://dsa-visualizer-bagee0108.vercel.app',
+    href: 'https://treewidth.vercel.app',
     external: true,
     cta: 'Open the live site',
     caseStudy: '/work/treewidth',
