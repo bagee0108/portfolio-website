@@ -13,6 +13,7 @@ const {
   title = `${person.name} · Software engineer`,
   description = 'CS student at UT Dallas building AI tools and web apps. Open to Summer 2027 SWE, full-stack and AI/ML internships.',
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <!doctype html>
@@ -22,6 +23,8 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)" />
