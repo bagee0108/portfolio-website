@@ -242,3 +242,42 @@ Next:
    magnetic buttons, page transitions, and reduced-motion fallbacks.
 3. Stage 5: polish and checks. Lighthouse, OG image, favicon (its 404
    shows in the dev console now), sitemap.
+
+## Launch fixes from the review list (2026-12-21)
+
+A review of the live site (still `8a318bb`) listed nine fixes. The
+MarketLens case study and the hero sort were already done on `dev`
+(f121b48, 38b495f). Bagee decided the rest:
+
+- **Treewidth link** is `treewidth.vercel.app` on the card and in the
+  case study's meta row. PR 1 changes only the card on `main`, because
+  the case study doesn't exist there yet.
+- **Footer** reads "Built with Astro · deployed on Vercel". GSAP and
+  Lenis aren't in the site, so they're no longer named. If the motion
+  pass happens later, the 150 KB budget is gzipped.
+- **Vehicle Dynamics card removed** until there's a clip. It was the
+  only C++ project, so the C++ filter chip went with it (an empty
+  filter would show nothing), along with the unused placeholder visual.
+  It comes back when the card does.
+- **`site` is `https://bageerathan.vercel.app`**, the free Vercel
+  address, so `@astrojs/sitemap` (already installed) and canonical
+  tags are generated. That address answers 404 today: the Vercel
+  project has to be named `bageerathan` for it to be right. Change
+  `site` in `astro.config.mjs` when a custom domain comes.
+- **Resume** is the new web version (MarketLens, AIS, FastAPI,
+  XGBoost). Checked against the web-version rules above: city and
+  state only, the authorization wording, three SwifTrade bullets with
+  no vendors or volumes, 30 algorithms and 607 tests, no Tailwind for
+  Coppell, no badminton, one page, author "Un-named". Two differences
+  from last time: it came from LibreOffice 24.2, not Word, so the font
+  is likely Carlito again; and its Coppell GitHub link is back on the
+  old name `Webmaster-25-26`, which works only through GitHub's
+  redirect. It also adds the UTD GPA (3.934).
+
+Checked: `npm run build` (0 errors, 0 warnings, 0 hints). Headless
+Chrome on the preview build: home at 375, 768 and 1440 in both themes
+has no horizontal overflow and 4 cards in 7|5 then 5|7 rows; filters
+give AI 2 cards (7|5), Web 3 (7|5, 7). Sitemap lists the 4 pages and
+each page carries its canonical. `/resume.pdf` serves the new file.
+
+Still open: favicon and OG image (stage 5), the Treewidth screenshot.
