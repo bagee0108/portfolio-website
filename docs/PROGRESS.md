@@ -434,3 +434,59 @@ pinned steps at 1024, 1440 and 1920, light and dark.
 
 Not checked: Safari and Firefox (no browsers for them here), real
 touch devices, and Lighthouse.
+
+## Stage 5: polish and checks (2026-12-21)
+
+Favicon and link-preview image were already done (`8a28489`). This
+stage added the last two pieces and ran Lighthouse for the first time.
+
+- **robots.txt**, built from `site` in `astro.config.mjs`
+  (`src/pages/robots.txt.ts`) so the sitemap address follows the domain
+  when it changes. The sitemap itself was already right: home and the
+  three case studies.
+- **Fonts are self-hosted.** Bagee chose this over keeping Google's
+  stylesheet. Astro's built-in fonts API (`experimental.fonts`, no new
+  package) downloads the same families, weights and styles at build
+  time and serves them from the site, with metric-matched fallbacks.
+  Only body text (Plex Sans 400) and headings (Instrument Serif 400)
+  are preloaded, latin subset. The `--font-sans/serif/mono` tokens now
+  point at the generated variables. `scripts/brand/og.html` still uses
+  Google's stylesheet; it only renders the share image.
+
+Lighthouse 12 (run with `npx`, not saved to the project, as Bagee
+chose) on the preview build. Mobile is the default Moto G emulation,
+three runs per page; desktop one run:
+
+| Page | Mobile perf before | Mobile perf after | Desktop before → after |
+| --- | --- | --- | --- |
+| Home | 95 | 96, 98, 98 | 100 → 100 |
+| MarketLens | 92 | 98, 98, 98 | 99 → 100 |
+| Coppell | 92 | 98, 99, 99 | 95 → 100 |
+| Treewidth | 92 | 98, 99, 99 | 99 → 100 |
+
+Mobile first paint went from 2.4–2.7 s to 1.4–1.7 s. The Google
+stylesheet cost about 0.8 s of render-blocking; the only blocking file
+left is the site's own 6 KB CSS. Accessibility, Best Practices and SEO
+are 100 on every page, before and after.
+
+Lighthouse flags left on purpose:
+
+- **Unused JS, 34 KB:** the React runtime for the hero island.
+- **Images "larger than needed":** they already have `srcset`/`sizes`;
+  at the test phone's 2.6× density the 800 px file is the right pick
+  for a 400 px slot. Lighthouse compares against CSS pixels.
+- **bfcache on MarketLens:** "not actionable" (memory pressure in the
+  test browser).
+
+Checked in headless Chrome on the preview build, home and MarketLens,
+light and dark, at 1440 and 390: headings in Instrument Serif and body
+in Plex Sans, no request to Google, no console errors or 4xx, no
+horizontal overflow; screenshots look as before. Keyboard walk at 1440:
+MarketLens 15 stops as in stage 4. Home counted 23 against stage 4's 22,
+with a different script; the change only touches `<head>` and CSS
+variables, so this is a counting difference, not a new stop. My script
+read the cards as missing a focus ring because the ring is drawn on the
+card (`.project:has(...)`), not the link; it is there.
+
+Not checked: Safari and Firefox, real devices, and Lighthouse on the
+deployed site (needs a deploy).

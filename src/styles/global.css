@@ -62,9 +62,10 @@
   --color-tile-ink: var(--tile-ink);
   --color-tile-bar: var(--tile-bar);
 
-  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
-  --font-sans: 'IBM Plex Sans', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  /* Families and fallbacks are set in astro.config.mjs (self-hosted). */
+  --font-serif: var(--font-instrument);
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-jetbrains);
 
   --radius-*: initial;
   --shadow-lift: var(--shadow);
