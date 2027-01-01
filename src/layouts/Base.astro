@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
@@ -49,6 +50,7 @@ const ogImageAlt = `${person.name}: CS at UT Dallas, AI tools and web apps. Besi
     <Font cssVariable="--font-plex" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
     <Font cssVariable="--font-instrument" preload={[{ weight: '400', style: 'normal', subset: 'latin' }]} />
     <Font cssVariable="--font-jetbrains" />
+    <Analytics />
   </head>
   <body>
     <a
